@@ -1,4 +1,4 @@
-"""IntelliCore AI – Enterprise Knowledge and Decision Assistant."""
+"""InsightDesk AI – Enterprise Knowledge and Decision Assistant."""
 
 import os
 
@@ -19,7 +19,7 @@ from sample_data import ROOT, SALES, NOTES
 
 BASE = Path(__file__).resolve().parent
 DB = BASE / "data" / "local.sqlite"
-app = FastAPI(title="IntelliCore AI – Enterprise Knowledge and Decision Assistant")
+app = FastAPI(title="InsightDesk AI – Enterprise Knowledge and Decision Assistant")
 app.add_middleware(
     TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"]
 )
@@ -55,7 +55,7 @@ init()
 async def boundary(request: Request, call_next):
     if request.method not in ("GET", "HEAD"):
         if (
-            request.headers.get("x-intellicore") != "local"
+            request.headers.get("x-insightdesk") != "local"
             or request.headers.get("sec-fetch-site", "same-origin") != "same-origin"
         ):
             return JSONResponse(
@@ -361,7 +361,7 @@ def report(aid: int, uid: int = Depends(user)):
         output,
         media_type="application/pdf",
         headers={
-            "Content-Disposition": f'attachment; filename="IntelliCore-AI-{aid}.pdf"'
+            "Content-Disposition": f'attachment; filename="InsightDesk-AI-{aid}.pdf"'
         },
     )
 

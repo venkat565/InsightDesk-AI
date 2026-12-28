@@ -1,4 +1,4 @@
-# IntelliCore AI – Enterprise Knowledge and Decision Assistant
+# InsightDesk AI – Enterprise Knowledge and Decision Assistant
 
 ## Portfolio walkthrough
 

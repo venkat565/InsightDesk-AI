@@ -89,7 +89,7 @@ def make():
                 y -= 24
             y -= 42
         c.setFont("Helvetica", 11)
-        c.drawString(45, 55, "Fictional training material     /     IntelliCore AI")
+        c.drawString(45, 55, "Fictional training material     /     InsightDesk AI")
         c.drawRightString(545, 55, f"{i}   /   4")
         c.showPage()
     c.save()

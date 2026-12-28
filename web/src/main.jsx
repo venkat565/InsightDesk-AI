@@ -54,7 +54,7 @@ async function api(path, body, method) {
   const resp = await fetch("/api/" + path, {
     method: method || (body ? "POST" : "GET"),
     headers: {
-      "X-IntelliCore": "local",
+      "X-InsightDesk": "local",
       ...(body && !file ? { "Content-Type": "application/json" } : {}),
     },
     body: file ? body : JSON.stringify(body),
@@ -76,7 +76,7 @@ function Logo() {
       <span>
         <Layers size={24} />
       </span>
-      IntelliCore <b>AI</b>
+      InsightDesk <b>AI</b>
     </div>
   );
 }
@@ -144,7 +144,7 @@ function Login({ run, refresh }) {
           });
         }}
       >
-        <small>INTELLICORE AI</small>
+        <small>INSIGHTDESK AI</small>
         <h2>{create ? "Create your account" : "Welcome back"}</h2>
         <p>
           {create

@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-title IntelliCore AI - Enterprise Knowledge and Decision Assistant
+title InsightDesk AI - Enterprise Knowledge and Decision Assistant
 if exist .venv\Scripts\python.exe goto setup
 py -3 -m venv .venv
 if errorlevel 1 python -m venv .venv
@@ -15,7 +15,7 @@ echo First launch - installing Python packages...
 if errorlevel 1 goto fail
 echo ok > .venv\installed-v1
 :launch
-echo Starting IntelliCore AI at http://127.0.0.1:8770
+echo Starting InsightDesk AI at http://127.0.0.1:8770
 .venv\Scripts\python.exe app.py
 if errorlevel 1 goto fail
 exit /b 0

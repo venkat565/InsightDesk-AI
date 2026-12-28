@@ -29,7 +29,7 @@ def pdf(report):
         bottomMargin=58,
         leftMargin=46,
         rightMargin=46,
-        title="IntelliCore AI | Decision report",
+        title="InsightDesk AI | Decision report",
     )
     blocks = []
     green = "#006b58"
@@ -55,7 +55,7 @@ def pdf(report):
         canvas.setFillColor(colors.HexColor(green))
         canvas.setFont(font, 10)
         canvas.drawString(
-            46, 800, "IntelliCore AI – Enterprise Knowledge and Decision Assistant"
+            46, 800, "InsightDesk AI – Enterprise Knowledge and Decision Assistant"
         )
         canvas.setFont(font, 9)
         canvas.drawString(

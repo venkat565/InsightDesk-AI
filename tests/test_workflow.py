@@ -24,7 +24,7 @@ class Workspace(TestCase):
             )
         )
         app.init()
-        self.client = TestClient(app.app, headers={"X-IntelliCore": "local"})
+        self.client = TestClient(app.app, headers={"X-InsightDesk": "local"})
         self.account("user1")
 
     def account(self, name):
@@ -54,7 +54,7 @@ class Workspace(TestCase):
         self.assertEqual(record["references"][0]["page"], 1)
         pdf = self.client.get(f"/api/reports/{aid}")
         text = " ".join(p.extract_text() for p in PdfReader(BytesIO(pdf.content)).pages)
-        for value in ["IntelliCore AI", "840,000", "792,000", "Page 1"]:
+        for value in ["InsightDesk AI", "840,000", "792,000", "Page 1"]:
             self.assertIn(value, text)
         self.client.delete(f"/api/history/{aid}")
         self.assertFalse(self.state()["history"])

@@ -1,18 +1,24 @@
-# IntelliCore AI – Enterprise Knowledge and Decision Assistant
+# InsightDesk AI – Enterprise Knowledge and Decision Assistant
 
-A local portfolio project that answers questions about text PDFs and spreadsheets, shows the supporting calculations and exports a decision report. The fictional demo covers six months of branch operations in India. You can run it alongside Lite. It uses a different folder, database and port.
+InsightDesk AI answers questions about text PDFs and spreadsheets, shows the supporting calculations and exports a decision report. It runs locally. The fictional demo covers six months of branch operations in India.
 
 ## Run on Windows in VS Code
 
-1. Right-click the ZIP and choose **Extract All**. Use a new folder such as `C:\Projects\IntelliCore-AI`. Choose a folder outside OneDrive if you want to avoid syncing the local database. The extracted folder directly contains Start.cmd and app.py.
-2. Start Ollama. If you already completed the Lite project, use the same two models. In PowerShell run `ollama list`. Only run the following downloads for missing models.
+1. Clone the repository in PowerShell or download the ZIP and choose **Extract All**. Choose a folder outside OneDrive if you want to avoid syncing the local database.
+
+   ```powershell
+   git clone https://github.com/venkat565/InsightDesk-AI.git
+   cd InsightDesk-AI
+   ```
+
+2. Start Ollama. In PowerShell run `ollama list`. Only run the following downloads for missing models.
 
    ```powershell
    ollama pull llama3.2:1b
    ollama pull all-minilm
    ```
 
-3. In VS Code choose **File → Open Folder** and select the extracted folder. Open **Terminal → New Terminal** and run the following.
+3. In VS Code choose **File → Open Folder** and select the folder containing `Start.cmd` and `app.py`. Open **Terminal → New Terminal** and run the following.
 
    ```powershell
    .\Start.cmd
