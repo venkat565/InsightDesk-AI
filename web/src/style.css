@@ -198,9 +198,12 @@ i {
 }
 .entry {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   min-height: 100vh;
-  background: var(--panel);
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse at 85% 30%, #42c59e20, transparent 45%),
+    var(--bg);
 }
 .cover {
   display: flex;
@@ -247,25 +250,96 @@ i {
   z-index: -1;
 }
 .signin {
-  width: min(80%, 390px);
-  margin: auto;
+  width: min(calc(100% - 48px), 464px);
+  place-self: center;
+  margin: 32px auto;
   display: grid;
-  gap: 20px;
-  padding: 36px 0;
+  gap: 18px;
+  padding: clamp(24px, 3vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--panel);
+  box-shadow: 0 16px 48px #001e1c14, 0 3px 8px #001e1c09;
+  transition: border-color 220ms, box-shadow 220ms, transform 220ms ease-out;
+}
+.signin-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+.signin:focus-within {
+  border-color: color-mix(in srgb, var(--green) 28%, var(--line));
 }
 .signin h2 {
-  font-size: 32px;
+  font-size: clamp(26px, 2.5vw, 32px);
 }
 .signin p {
-  margin-top: -10px;
+  margin: -12px 0 6px;
 }
-.signin input {
+.signin input:not([type="checkbox"]) {
   font-weight: 400;
-  height: 46px;
+  height: 48px;
+  width: 100%;
+  padding-inline: 14px;
+  background: color-mix(in srgb, var(--panel), var(--bg) 65%);
+  transition: border-color 160ms, box-shadow 160ms;
+}
+.signin input:focus {
+  outline: 2px solid var(--green);
+  outline-offset: -1px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 12%, transparent);
+}
+.signin input::placeholder {
+  color: var(--muted);
+  opacity: 1;
 }
 .signin .primary {
   margin-top: 5px;
   height: 48px;
+}
+.signin .primary svg {
+  transition: transform 180ms ease-out;
+}
+.signin .link {
+  justify-self: center;
+  text-underline-offset: 4px;
+}
+.signin .link:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+@media (hover: hover) and (pointer: fine) {
+  .signin:hover {
+    border-color: color-mix(in srgb, var(--green) 55%, var(--line));
+    box-shadow: 0 22px 56px #001e1c26, 0 0 32px #21bc9326;
+  }
+  .signin .primary:hover {
+    box-shadow: 0 6px 16px #00685635;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .signin:hover {
+    transform: translateY(-5px);
+  }
+  /* Keep the lower edge under the pointer as the card lifts. */
+  .signin:hover::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 6px;
+  }
+  .signin .primary:hover svg {
+    transform: translateX(4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .signin,
+  .signin input,
+  .signin button,
+  .signin .primary svg {
+    transition: none;
+  }
 }
 .shell {
   display: grid;
@@ -710,8 +784,18 @@ pre {
     font-size: 27px;
     margin: 0;
   }
+  .entry {
+    padding-bottom: 24px;
+  }
   .signin {
-    width: 86%;
+    width: min(calc(100% - 32px), 464px);
+    margin: 24px auto 0;
+    padding: clamp(20px, 6vw, 32px);
+    border-radius: 20px;
+    gap: 16px;
+  }
+  .signin input {
+    font-size: 16px;
   }
   nav {
     position: static;

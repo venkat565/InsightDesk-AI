@@ -144,7 +144,9 @@ function Login({ run, refresh }) {
           });
         }}
       >
-        <small>INSIGHTDESK AI</small>
+        <small className="signin-brand">
+          <Layers size={18} aria-hidden="true" /> InsightDesk AI
+        </small>
         <h2>{create ? "Create your account" : "Welcome back"}</h2>
         <p>
           {create
