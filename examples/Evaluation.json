@@ -1,0 +1,65 @@
+[
+  {
+    "kind": "SQL",
+    "question": "Total revenue",
+    "expected": "[1632000]",
+    "actual": "[1632000.0]",
+    "passed": true
+  },
+  {
+    "kind": "SQL",
+    "question": "Revenue by quarter",
+    "expected": "[840000, 792000]",
+    "actual": "[840000.0, 792000.0]",
+    "passed": true
+  },
+  {
+    "kind": "SQL",
+    "question": "Total revenue for South in Q2",
+    "expected": "[225000]",
+    "actual": "[225000.0]",
+    "passed": true
+  },
+  {
+    "kind": "Top page",
+    "question": "When must I submit travel receipts?",
+    "expected": "3",
+    "actual": "3",
+    "passed": true
+  },
+  {
+    "kind": "LLM phrase",
+    "question": "When must I submit travel receipts?",
+    "expected": "14 days",
+    "actual": "Within 14 days of returning. [1]",
+    "passed": true
+  },
+  {
+    "kind": "Top page",
+    "question": "How much paid annual leave is available?",
+    "expected": "4",
+    "actual": "4",
+    "passed": true
+  },
+  {
+    "kind": "LLM phrase",
+    "question": "How much paid annual leave is available?",
+    "expected": "18 days",
+    "actual": "18 days [1]",
+    "passed": true
+  },
+  {
+    "kind": "Top page",
+    "question": "What happened to the South shipments?",
+    "expected": "1",
+    "actual": "1",
+    "passed": true
+  },
+  {
+    "kind": "Abstention",
+    "question": "What dental insurance is offered?",
+    "expected": "No match",
+    "actual": "No match",
+    "passed": true
+  }
+]
